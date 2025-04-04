@@ -1,38 +1,38 @@
-# Template - No Delta Integration Batch Flow
+# Template - Fluxo de Integração em Lote Sem Delta
 
-![Coverage](coverage/badge.svg)
+## NodeJS / Typescript
 
-## NodejS / Typescript
+Este é um template básico para automações do tipo "Sem Delta em Lote". Use-o como ponto de partida para sua automação.
 
-This is a basic template for automations of type "No Delta Batch". Use it as a start point for your automation.
+O fluxo de integração "Sem Delta em Lote" extrai dados de uma ou mais fontes e processa todos os itens
+simultaneamente.  
+Ele é projetado para oferecer máxima flexibilidade, mas possui um comportamento de "tudo ou nada".
 
-The "No Delta Batch" integration flow extracts data from one or more sources and processes all items simultaneously. It
-is designed for maximum flexibility but has an "all or nothing" behavior.
+### Configuração padrão:
 
-### Default configuration:
+* Ambiente: nodejs22.x
+* Memória: 512mb
+* Timeout: 30s
 
-* Environment: nodejs18.x
-* Memory: 256mb
-* Timeout: 60s
+Você pode personalizar essas configurações no arquivo `tunnelhub.yml`.
 
-You can personalize this settings in tunnelhub.yml file
+### Instruções:
 
-### Intructions:
+* Você pode instalar todas as dependências com `npm install` ou `yarn`.
+* Sua lógica principal está no arquivo `src/index.ts`.
+* Você pode verificar nosso teste de exemplo na pasta `__tests__`. Nossos testes são escritos
+  usando [Jest](https://www.npmjs.com/package/jest).
+* Para rodar os testes, basta executar `yarn run test`
+* Para fazer o deploy da sua automação, compacte todo o seu projeto em um arquivo zip. Use `yarn run build` para
+  transpilar todo o seu código e
+  bibliotecas usando esbuild e salvá-los na pasta `dist`.
+* Consulte nossa [documentação](https://docs.tunnelhub.io) para mais informações.
 
-* You can install all dependencies with `npm install` or `yarn`.
-* Your main logic is in the `src/index.ts` file.
-* You can check our example test in `__tests__` folder. Our tests are written
-  using [Jest](https://www.npmjs.com/package/jest).
-* To run your tests, just run `yarn run test`
-* To deploy your automation, zip all your project in a zip file. Use `yarn run build` to transpile all your code and
-  libraries using esbuild and save it in `dist` folder.
-* Check our [documentation](https://docs.tunnelhub.io) for more information.
+Para fazer o deploy, execute o comando:
 
-To deploy, execute the command:
+* `yarn run build && th deploy-automation --env ENVNAME --message "Mensagem do deploy"`
 
-* `yarn run build && th deploy-automation --env ENVNAME --message "Deploy message"`
+Para conveniência, alguns scripts auxiliares foram criados:
 
-For convenience, was created some helper scripts:
-
-* For DEV environment: `yarn run deploy:dev --message "Deploy message"`
-* For PRD environment: `yarn run deploy:prd --message "Deploy message"`
+* Para ambiente DEV: `yarn run deploy:dev --message "Mensagem do deploy"`
+* Para ambiente PRD: `yarn run deploy:prd --message "Mensagem do deploy"`  

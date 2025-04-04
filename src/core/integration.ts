@@ -1,17 +1,10 @@
-import { NoDeltaBatchIntegrationFlow } from '@tunnelhub/sdk/src/classes/flows/noDeltaBatchIntegrationFlow';
-import { GenericParameter, IntegrationMessageReturnBatch, Metadata } from '@tunnelhub/sdk';
-import { TunnelHubSystem } from '@tunnelhub/sdk/src/types/data';
-import { IntegrationModel } from '../types';
+import { IntegrationMessageReturnBatch, Metadata, NoDeltaBatchIntegrationFlow } from '@tunnelhub/sdk';
+import { IntegrationModel } from '../types/integration';
 import metadata from '../metadata';
 
 export default class Integration extends NoDeltaBatchIntegrationFlow<IntegrationModel> {
-  private readonly parameters: { custom: GenericParameter[] };
-  private readonly systems: TunnelHubSystem[];
-
   constructor(event: any, context: any) {
     super(event, context);
-    this.systems = event.systems ?? [];
-    this.parameters = event.parameters ?? {};
     /**
      * It is mandatory to have the constructor call the super with the event of the main handler.
      * You can get the systems configured in automation and save them in a class attribute for further use.
