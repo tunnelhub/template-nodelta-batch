@@ -15,7 +15,6 @@ export const handler = async (event: any, context: any): Promise<ProxyResult> =>
   await AutomationExecution.executeAutomation(execution,
     'Automation executed with no errors!',
     'Error!',
-    event.payload,
   );
 
   if (execution.hasAnyErrors()) {
@@ -26,4 +25,3 @@ export const handler = async (event: any, context: any): Promise<ProxyResult> =>
     body: 'Automation executed with no errors!',
   };
 };
-
