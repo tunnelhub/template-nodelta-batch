@@ -27,5 +27,4 @@ minimumReleaseAgeExclude:
   - '@aws-sdk/types@3.973.12'
   - '@aws-sdk/util-dynamodb@3.996.4'
   - '@aws-sdk/xml-builder@3.972.29'
-  - '@tunnelhub/sdk@4.0.0'
-  - '@tunnelhub/sdk@4.1.0'
+  - '@tunnelhub/sdk@4.0.0||4.1.0||4.3.0-beta.2'
