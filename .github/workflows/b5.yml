@@ -1,0 +1,26 @@
+name: Validar modelo B5
+
+on:
+  pull_request:
+    branches: [beta/b5]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository_owner == 'tunnelhub' && startsWith(github.event.repository.name, 'template-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run tsc
+      - run: pnpm exec jest --runInBand
+      - run: pnpm run build
+      - run: unzip -t dist/artifact.zip
