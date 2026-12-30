@@ -10,20 +10,10 @@ const mockedSdk = jest.mocked(thSdk);
 describe('index text', () => {
   mockedSdk.AutomationExecution.executeAutomation.mockImplementation(jest.fn());
 
-  test('repassa a evidência da execução ao finalizar', async () => {
-    const measurementEvidence = { data: 'dados', signature: 'assinatura' };
-    mockedSdk.AutomationExecution.executeAutomation.mockImplementationOnce(jest.fn().mockResolvedValue({ measurementEvidence }));
-    await expect(handler({}, {})).resolves.toMatchObject({ statusCode: 200, measurementEvidence });
-  });
-
-  test('preserva o erro com evidência apenas no protocolo de falha B5', async () => {
-    const measurementEvidence = { data: 'dados', signature: 'assinatura' };
-    const error = Object.assign(new Error('falha'), { name: 'B5ProcessingError', measurementEvidence });
-    mockedSdk.AutomationExecution.executeAutomation.mockRejectedValueOnce(error).mockRejectedValueOnce(error);
-    await expect(handler({}, {})).rejects.toBe(error);
-    await expect(handler({ measurement: { failureEvidence: true } }, {})).resolves.toEqual({
-      statusCode: 500, body: 'falha', b5ProcessingFailed: true, measurementEvidence,
-    });
+  test('propaga a falha da integração mesmo com parâmetros de medição antigos', async () => {
+    const error = new Error('falha');
+    mockedSdk.AutomationExecution.executeAutomation.mockRejectedValueOnce(error);
+    await expect(handler({ measurement: { failureEvidence: true } }, {})).rejects.toBe(error);
   });
 
   test('success test', async () => {
